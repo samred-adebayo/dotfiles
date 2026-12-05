@@ -56,6 +56,8 @@ clue.setup({
     -- Wait half a second before showing the popup (default is 1 second),
     -- so it stays out of the way when you already know the keys
     delay = 500,
+    -- Popup width in columns (default 30 cuts off longer descriptions)
+    config = { width = 50 },
   },
 })
 
