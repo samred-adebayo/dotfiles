@@ -1,0 +1,174 @@
+# Neovim keymaps
+
+`<Space>` is the leader key. "Mine" means set in this config, and the
+**File** column says where. Everything else is built into Neovim 0.12.
+
+Tip: `:map <Space>f` lists every mapping starting with Space f, and
+`:verbose map gh` shows where a key was set.
+
+---
+
+## My keys
+
+### Insert mode
+
+| Key  | What it does                         | File               |
+|------|--------------------------------------|--------------------|
+| `jk` | Leave insert mode (same as `<Esc>`)  | `config/keymaps.lua` |
+
+### Scrolling
+
+| Key      | What it does                                   | File               |
+|----------|------------------------------------------------|--------------------|
+| `Ctrl-d` | Half a page down, cursor line centred          | `config/keymaps.lua` |
+| `Ctrl-u` | Half a page up, cursor line centred            | `config/keymaps.lua` |
+
+### Tabs and buffers
+
+| Key          | What it does               | File               |
+|--------------|----------------------------|--------------------|
+| `<Space>tc`  | New tab                    | `config/keymaps.lua` |
+| `<Space>tn`  | Next tab                   | `config/keymaps.lua` |
+| `<Space>tp`  | Previous tab               | `config/keymaps.lua` |
+| `<Space>td`  | Close tab                  | `config/keymaps.lua` |
+| `<Space>bn`  | Next buffer (open file)    | `config/keymaps.lua` |
+| `<Space>bp`  | Previous buffer            | `config/keymaps.lua` |
+
+### File explorer (netrw)
+
+| Key         | What it does                         | File                 |
+|-------------|--------------------------------------|----------------------|
+| `<Space>e`  | Open / close the explorer on the left | `config/explorer.lua` |
+
+Inside the explorer: `Enter` open, `-` up a folder, `%` new file,
+`d` new folder, `D` delete, `R` rename, `gh` show/hide dotfiles.
+
+### Find (Space f)
+
+| Key         | What it does                                              | File               |
+|-------------|-----------------------------------------------------------|--------------------|
+| `<Space>ff` | Find a file by (fuzzy) name                               | `config/search.lua` |
+| `<Space>fg` | Grep the project for a pattern → quickfix list            | `config/search.lua` |
+| `<Space>fw` | Grep the project for the word under the cursor            | `config/search.lua` |
+| `<Space>fb` | Switch to an open buffer (most recent first)              | `config/search.lua` |
+| `<Space>fs` | Symbols in this file (functions, types...)                | `config/search.lua` |
+| `<Space>fS` | Symbols across the project (asks for a name)              | `config/search.lua` |
+| `<Space>fd` | Every error / warning from open files → quickfix list     | `config/search.lua` |
+
+Find and grep skip `.git/`, `node_modules/` and anything in `.gitignore`.
+
+### Quickfix and location lists (Space q)
+
+The quickfix list is the list that `<Space>fg`, `fw`, `fd` and `fS` fill.
+The location list is the same idea, but per window (`<Space>fs` fills it).
+
+| Key         | What it does                                          | File                 |
+|-------------|-------------------------------------------------------|----------------------|
+| `<Space>qq` | Open / close the quickfix list                        | `config/quickfix.lua` |
+| `<Space>ql` | Open / close the location list                        | `config/quickfix.lua` |
+| `<Space>qo` | Go back to an older list (Neovim keeps the last 10)   | `config/quickfix.lua` |
+| `<Space>qn` | Go forward to a newer list                            | `config/quickfix.lua` |
+| `<Space>qf` | Keep only items matching a pattern                    | `config/quickfix.lua` |
+| `<Space>qF` | Remove items matching a pattern                       | `config/quickfix.lua` |
+
+Inside the list window:
+
+| Key     | What it does                     | File                 |
+|---------|----------------------------------|----------------------|
+| `Enter` | Jump to that item (built in)     |                      |
+| `dd`    | Remove this item from the list   | `config/quickfix.lua` |
+| `q`     | Close the list                   | `config/quickfix.lua` |
+
+### Git (gitsigns, only in files tracked by git)
+
+| Key         | What it does                                           | File                  |
+|-------------|--------------------------------------------------------|-----------------------|
+| `]c` / `[c` | Next / previous changed block                          | `plugins/gitsigns.lua` |
+| `<Space>gp` | Preview what changed in this block (popup)             | `plugins/gitsigns.lua` |
+| `<Space>gr` | Undo this block's changes (back to the last commit)    | `plugins/gitsigns.lua` |
+| `<Space>gs` | Stage this block (`git add` for just this block)       | `plugins/gitsigns.lua` |
+| `<Space>gb` | Who last changed this line, when, which commit         | `plugins/gitsigns.lua` |
+
+### Code (LSP)
+
+| Key  | What it does                                                    | File               |
+|------|-----------------------------------------------------------------|--------------------|
+| `gh` | Hover: type and docs in a popup (same as `K`). Press again to jump in, `q` to close. | `config/keymaps.lua` |
+
+### Command line
+
+| Key            | What it does                                              | File               |
+|----------------|-----------------------------------------------------------|--------------------|
+| `Up` / `Down`  | Command history, even while suggestions are showing       | `config/search.lua` |
+
+---
+
+## Built-in keys worth knowing
+
+### Code (LSP)
+
+| Key           | What it does                                   |
+|---------------|------------------------------------------------|
+| `K`           | Hover (same as my `gh`)                        |
+| `Ctrl-]`      | Go to definition (`Ctrl-o` to jump back)       |
+| `grn`         | Rename everywhere                              |
+| `gra`         | Code actions (quick fixes, imports...)         |
+| `grr`         | References → quickfix list                     |
+| `gri`         | Go to implementation                           |
+| `grt`         | Go to type definition                          |
+| `grx`         | Run the code lens on this line                 |
+| `gO`          | Symbols in this file (same as `<Space>fs`)     |
+| `Ctrl-s`      | Insert mode: show the function's parameters    |
+
+### Diagnostics (errors and warnings)
+
+| Key           | What it does                              |
+|---------------|-------------------------------------------|
+| `]d` / `[d`   | Next / previous diagnostic                |
+| `]D` / `[D`   | Last / first diagnostic in the file       |
+| `Ctrl-w d`    | Show the full message under the cursor    |
+
+### Completion (insert mode)
+
+The menu opens by itself as you type.
+
+| Key        | What it does                                   |
+|------------|------------------------------------------------|
+| `Ctrl-n`   | Next item                                      |
+| `Ctrl-p`   | Previous item                                  |
+| `Ctrl-y`   | Accept the item                                |
+| `Ctrl-e`   | Close the menu                                 |
+| `Tab` / `Shift-Tab` | Jump to the next / previous spot in a snippet |
+
+Same keys in the `:` command line suggestions (`Tab` works there too).
+
+### Moving through lists
+
+| Key           | What it does                               |
+|---------------|--------------------------------------------|
+| `]q` / `[q`   | Next / previous quickfix item              |
+| `]Q` / `[Q`   | Last / first quickfix item                 |
+| `]l` / `[l`   | Next / previous location list item         |
+| `]L` / `[L`   | Last / first location list item            |
+| `]b` / `[b`   | Next / previous buffer                     |
+| `]B` / `[B`   | Last / first buffer                        |
+| `Ctrl-o` / `Ctrl-i` | Back / forward through places you jumped to |
+
+### Editing
+
+| Key                 | What it does                                         |
+|---------------------|------------------------------------------------------|
+| `gcc`               | Comment / uncomment this line                        |
+| `gc` + motion       | Comment / uncomment, e.g. `gcip` a paragraph, `gc` in visual mode |
+| `]<Space>` / `[<Space>` | Add an empty line below / above                  |
+| `Y`                 | Copy to the end of the line                          |
+| `&`                 | Repeat the last `:s` replace on this line            |
+| `gx`                | Open the link or file path under the cursor          |
+| `.`                 | Repeat the last change                               |
+
+### Selecting code
+
+| Key              | What it does                                          |
+|------------------|-------------------------------------------------------|
+| `an` / `in`      | Visual mode: grow / shrink the selection by code block (e.g. `van` `an` `an`) |
+| `]n` / `[n`      | Visual mode: select the next / previous code node     |
