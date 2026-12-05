@@ -20,6 +20,16 @@ Tip: `:map <Space>f` lists every mapping starting with Space f, and
 |------|--------------------------------------|--------------------|
 | `jk` | Leave insert mode (same as `<Esc>`)  | `config/keymaps.lua` |
 
+### Save and quit
+
+| Key        | What it does                                        | File               |
+|------------|-----------------------------------------------------|--------------------|
+| `<Space>w` | Save this file (only writes if something changed)   | `config/keymaps.lua` |
+| `<Space>W` | Save all changed files                              | `config/keymaps.lua` |
+| `<Space>x` | Save all changed files and quit Neovim              | `config/keymaps.lua` |
+
+Built-in ones are under "Save and quit" in the built-in section below.
+
 ### Scrolling
 
 | Key      | What it does                                   | File               |
@@ -121,6 +131,16 @@ Inside the list window:
 ---
 
 ## Built-in keys worth knowing
+
+### Save and quit
+
+| Key            | What it does                                                          |
+|----------------|-----------------------------------------------------------------------|
+| `ZZ`           | Save this file if it changed, then close the window (quits if it's the last one) |
+| `ZQ`           | Close the window without saving                                       |
+| `:w` / `:wa`   | Save this file / all files                                            |
+| `:q` / `:qa`   | Close the window / quit Neovim (asks to save first, because `confirm` is on) |
+| `:xa`          | Save all changed files and quit (same as `<Space>x`)                  |
 
 ### Code (LSP)
 

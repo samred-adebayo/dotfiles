@@ -7,6 +7,15 @@ vim.g.maplocalleader = " "
 -- j k (typed quickly): leave insert mode, same as Esc (and same as in Zed)
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Leave insert mode" })
 
+-- save / quit
+-- (Built in: ZZ saves and closes the window, ZQ closes without saving.)
+-- Space w: save this file (only writes if something changed)
+vim.keymap.set("n", "<Leader>w", "<cmd>update<CR>", { desc = "Save file" })
+-- Space W: save every changed file
+vim.keymap.set("n", "<Leader>W", "<cmd>wall<CR>", { desc = "Save all files" })
+-- Space x: save every changed file and quit Neovim (asks if one can't be saved)
+vim.keymap.set("n", "<Leader>x", "<cmd>xall<CR>", { desc = "Save all and quit" })
+
 -- tab creation
 -- (desc is the text the Space popup shows next to each key.
 --  <cmd>...<CR> runs the command without flashing the command line.)
