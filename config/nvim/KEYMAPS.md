@@ -154,6 +154,32 @@ Same keys in the `:` command line suggestions (`Tab` works there too).
 | `]B` / `[B`   | Last / first buffer                        |
 | `Ctrl-o` / `Ctrl-i` | Back / forward through places you jumped to |
 
+### Windows (splits)
+
+You can keep Ctrl held for the second key too: `Ctrl-w Ctrl-h` works the
+same as `Ctrl-w h`.
+
+| Key                          | What it does                                            |
+|------------------------------|---------------------------------------------------------|
+| `Ctrl-w h` / `j` / `k` / `l` | Move to the window left / below / above / right         |
+| `Ctrl-w w`                   | Move to the next window (cycles through them)           |
+| `Ctrl-w p`                   | Go back to the window you were in before                |
+| `Ctrl-w s`                   | Split: new window below, same file (`:split`)           |
+| `Ctrl-w v`                   | Split: new window on the right, same file (`:vsplit`)   |
+| `Ctrl-w c`                   | Close this window (the file stays open as a buffer)     |
+| `Ctrl-w q`                   | Close this window, and quit Neovim if it's the last one |
+| `Ctrl-w o`                   | Close all the other windows ("only")                    |
+| `Ctrl-w =`                   | Make all windows the same size                          |
+| `Ctrl-w +` / `-`             | Taller / shorter (put a number first, e.g. `5 Ctrl-w +`) |
+| `Ctrl-w >` / `<`             | Wider / narrower                                        |
+| `Ctrl-w H` / `J` / `K` / `L` | Move this window to the far left / bottom / top / right |
+| `Ctrl-w x`                   | Swap this window with the next one                      |
+| `Ctrl-w T`                   | Move this window into its own tab                       |
+
+New splits open on the right / below (`splitright` and `splitbelow` in
+`config/options.lua`). `Ctrl-w d` (show the diagnostic message) is under
+Diagnostics.
+
 ### Editing
 
 | Key                 | What it does                                         |
