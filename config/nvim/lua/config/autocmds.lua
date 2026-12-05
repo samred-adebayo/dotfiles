@@ -30,3 +30,24 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     end
   end,
 })
+
+-- Check whether open files changed outside Neovim (Claude, a formatter,
+-- git checkout...) when you come back to Neovim, switch buffer or leave a
+-- terminal. With autoread on, unchanged-in-Neovim files reload by themselves.
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "TermClose", "TermLeave" }, {
+  group = group,
+  callback = function()
+    -- :checktime can't run while typing a : command
+    if vim.fn.mode() ~= "c" then
+      vim.cmd("checktime")
+    end
+  end,
+})
+
+-- Say so when a file was reloaded, so it doesn't change silently
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+  group = group,
+  callback = function(args)
+    vim.notify("Reloaded " .. vim.fn.fnamemodify(args.file, ":~:.") .. " (changed outside Neovim)")
+  end,
+})

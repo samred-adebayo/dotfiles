@@ -17,7 +17,10 @@ vim.o.expandtab = true
 -- Keep undo history in a file, so you can undo after closing and reopening
 vim.o.undofile =  true
 -- Reload a file automatically when it changes outside Neovim
+-- (autocmds.lua makes Neovim check for changes when you come back to it)
 vim.o.autoread = true
+-- :q with unsaved changes asks "Save changes?" instead of showing an error
+vim.o.confirm = true
 -- One status line across the bottom, shared by all windows
 vim.o.laststatus = 3
 -- Hide the command line until you type : (gives one more line of text)

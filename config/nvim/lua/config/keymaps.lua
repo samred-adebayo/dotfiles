@@ -29,6 +29,17 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz")
 -- Ctrl-d: scroll down half a page, then centre the cursor line on screen
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 
+-- search
+-- Esc: clear the search highlight (hlsearch keeps matches lit until you do)
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR><Esc>", { desc = "Clear search highlight" })
+
+-- moving lines
+-- J / K in visual mode: move the selected lines down / up, re-indenting them
+-- (:m moves lines, gv reselects them, = fixes the indent).
+-- Replaces visual J (join lines; :join still does that) and visual K (look up docs).
+vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { silent = true, desc = "Move lines down" })
+vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { silent = true, desc = "Move lines up" })
+
 -- Other keymaps live next to their settings:
 --   Space e (file explorer)                      -> lua/config/explorer.lua
 --   Space f f/g/w/b/s/S/d (find, grep, buffers, symbols, diagnostics)

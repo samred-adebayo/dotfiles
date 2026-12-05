@@ -3,6 +3,10 @@
 `<Space>` is the leader key. "Mine" means set in this config, and the
 **File** column says where. Everything else is built into Neovim 0.12.
 
+Forgot a key? Press the start of it and wait half a second: a popup
+(mini.clue, `plugins/clue.lua`) lists what can come next. It works after
+`Space`, `g`, `[`, `]`, `Ctrl-w`, `z`, `'`, `` ` ``, `"` and `Ctrl-r`.
+
 Tip: `:map <Space>f` lists every mapping starting with Space f, and
 `:verbose map gh` shows where a key was set.
 
@@ -22,6 +26,16 @@ Tip: `:map <Space>f` lists every mapping starting with Space f, and
 |----------|------------------------------------------------|--------------------|
 | `Ctrl-d` | Half a page down, cursor line centred          | `config/keymaps.lua` |
 | `Ctrl-u` | Half a page up, cursor line centred            | `config/keymaps.lua` |
+
+### Search and moving lines
+
+| Key                | What it does                                              | File               |
+|--------------------|-----------------------------------------------------------|--------------------|
+| `Esc`              | Clear the search highlight                                | `config/keymaps.lua` |
+| `J` (visual mode)  | Move the selected lines down (re-indents them)            | `config/keymaps.lua` |
+| `K` (visual mode)  | Move the selected lines up                                | `config/keymaps.lua` |
+
+These replace visual `J` (join lines; use `:join`) and visual `K` (look up docs).
 
 ### Tabs and buffers
 

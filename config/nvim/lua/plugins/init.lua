@@ -14,3 +14,5 @@ require("plugins.colorscheme")
 require("plugins.statusline")
 -- Git changes in the sign column, plus Space g keys
 require("plugins.gitsigns")
+-- Popup listing the keys that can follow Space, g, [, ], Ctrl-w...
+require("plugins.clue")

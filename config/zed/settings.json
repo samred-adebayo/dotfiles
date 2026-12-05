@@ -165,7 +165,7 @@
     // "dock": "left",
     "font_family": "OpenMono Nerd",
     "dock": "bottom",
-    "font_size": 14,
+    "font_size": 14.0,
     // "font_family": "Zed Plex Mono"
   },
   "collaboration_panel": {
