@@ -1,8 +1,8 @@
 -- lua/plugins/statusline.lua
 -- mini.statusline: the bar at the bottom.
 
--- Install it
-vim.pack.add({ "https://github.com/nvim-mini/mini.statusline" })
+-- Install it. version: follow tagged releases only (see lua/plugins/init.lua)
+vim.pack.add({ { src = "https://github.com/nvim-mini/mini.statusline", version = vim.version.range("*") } })
 
 -- Our own layout, built from mini.statusline's ready-made pieces:
 --   left:  mode | branch, changes, diagnostics | short path [+]

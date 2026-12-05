@@ -1,3 +1,9 @@
+-- Make Space the <Leader> key. Set first, before any file makes a mapping:
+-- a <Leader> mapping made earlier would be stuck on the old leader (\).
+vim.g.mapleader = " "
+-- Make Space the <LocalLeader> key too (used by filetype-specific mappings)
+vim.g.maplocalleader = " "
+
 -- Use full 24-bit colour in the terminal so colour schemes look right
 vim.opt.termguicolors = true
 
@@ -24,7 +30,21 @@ vim.o.confirm = true
 -- One status line across the bottom, shared by all windows
 vim.o.laststatus = 3
 -- Hide the command line until you type : (gives one more line of text)
+-- (Neovim marks this experimental; it works better with ui2 below.)
 vim.o.cmdheight = 0
+-- ui2: Neovim's new (experimental) way of showing messages. Messages pop up
+-- in a small window at the bottom right for 4 seconds instead of "Press ENTER"
+-- prompts; long ones are cut short with [+N] (g< shows them in full).
+-- To go back: delete this block and set cmdheight = 1 above.
+-- (pcall: if a future Neovim moves or renames it, just skip it.)
+pcall(function()
+  require("vim._core.ui2").enable({
+    msg = {
+      -- Show messages in the pop-up window, since there's no command line
+      targets = "msg",
+    },
+  })
+end)
 
 -- Searches ignore upper/lower case
 vim.o.ignorecase = true

@@ -3,8 +3,8 @@
 -- and wait a moment. A popup lists every key that can come next, with its
 -- description. Keep typing to narrow it down, Backspace to go back, Esc to cancel.
 
--- Install it
-vim.pack.add({ "https://github.com/nvim-mini/mini.clue" })
+-- Install it. version: follow tagged releases only (see lua/plugins/init.lua)
+vim.pack.add({ { src = "https://github.com/nvim-mini/mini.clue", version = vim.version.range("*") } })
 
 local clue = require("mini.clue")
 

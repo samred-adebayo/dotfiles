@@ -1,7 +1,5 @@
--- Make Space the <Leader> key used in the mappings below
-vim.g.mapleader = " "
--- Make Space the <LocalLeader> key too (used by filetype-specific mappings)
-vim.g.maplocalleader = " "
+-- (Space is made the <Leader> key at the top of options.lua, before any
+-- mapping is made.)
 
 -- insert mode
 -- j k (typed quickly): leave insert mode, same as Esc (and same as in Zed)

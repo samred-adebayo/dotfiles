@@ -1,8 +1,11 @@
 -- lua/plugins/colorscheme.lua
 -- Catppuccin colour scheme, the Mocha (dark) flavour - same as Zed.
 
--- Install it (the repo is called "nvim", so give it a clearer name)
-vim.pack.add({ { src = "https://github.com/catppuccin/nvim", name = "catppuccin" } })
+-- Install it (the repo is called "nvim", so give it a clearer name).
+-- version: follow tagged releases only (see lua/plugins/init.lua)
+vim.pack.add({
+  { src = "https://github.com/catppuccin/nvim", name = "catppuccin", version = vim.version.range("*") },
+})
 
 require("catppuccin").setup({
   -- Mocha is the dark flavour, the same one Zed uses ("Catppuccin Mocha")

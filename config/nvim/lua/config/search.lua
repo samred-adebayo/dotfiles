@@ -55,9 +55,19 @@ end, { desc = "Grep word under cursor" })
 -- The project's file list, fetched once each time you start typing a : command
 local file_cache = nil
 
+-- True if Neovim's current folder is your home folder. Listing every file
+-- there (hundreds of thousands) freezes Neovim for seconds, so :find skips it.
+local function in_home()
+  return vim.fs.normalize(vim.fn.getcwd()) == vim.fs.normalize(vim.env.HOME)
+end
+
 -- Called by :find to get file names. Lists the files with ripgrep (same skip
 -- rules as grep), then fuzzy-matches what you typed: "kmp" finds keymaps.lua.
 function _G.rg_find(text, _)
+  -- In the home folder, suggest nothing rather than freeze (see in_home above)
+  if in_home() then
+    return {}
+  end
   if not file_cache then
     local cmd = vim.list_extend({ "rg", "--files" }, vim.split(rg_ignore, " "))
     local result = vim.system(cmd, { text = true }):wait()
@@ -70,8 +80,19 @@ function _G.rg_find(text, _)
 end
 vim.o.findfunc = "v:lua.rg_find"
 
--- Space f f: start typing :find to open a file by (fuzzy) name
-vim.keymap.set("n", "<Leader>ff", ":find ", { desc = "Find file" })
+-- Space f f: start typing :find to open a file by (fuzzy) name.
+-- In the home folder it says so instead: open Neovim inside a project, or
+-- switch to one with  :cd ~/projects/something
+vim.keymap.set("n", "<Leader>ff", function()
+  if in_home() then
+    -- (scheduled: a message can't be shown while the key is still being worked out)
+    vim.schedule(function()
+      vim.notify("Not in a project (Neovim is in your home folder). :cd into one first.", vim.log.levels.WARN)
+    end)
+    return ""
+  end
+  return ":find "
+end, { expr = true, desc = "Find file" })
 
 -- buffers --------------------------------------------------------------------
 

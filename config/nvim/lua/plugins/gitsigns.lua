@@ -1,8 +1,8 @@
 -- lua/plugins/gitsigns.lua
 -- gitsigns: git changes in the sign column, plus preview / stage / reset / blame.
 
--- Install it
-vim.pack.add({ "https://github.com/lewis6991/gitsigns.nvim" })
+-- Install it. version: follow tagged releases only (see lua/plugins/init.lua)
+vim.pack.add({ { src = "https://github.com/lewis6991/gitsigns.nvim", version = vim.version.range("*") } })
 
 -- Marks in the sign column: added, changed and deleted lines since the last commit.
 require("gitsigns").setup({

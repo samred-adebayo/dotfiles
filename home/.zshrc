@@ -28,8 +28,10 @@ export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
 
 # ------------ history setup ------------
 HISTFILE=$HOME/.zhistory
-SAVEHIST=1000
-HISTSIZE=999
+# Commands kept on disk (SAVEHIST) and in memory (HISTSIZE). HISTSIZE must be
+# at least SAVEHIST, or hist_expire_dups_first below can't do its job.
+SAVEHIST=10000
+HISTSIZE=10000
 setopt share_history
 setopt hist_expire_dups_first
 setopt hist_ignore_dups
@@ -40,9 +42,10 @@ bindkey '^[[B' history-search-forward
 
 
 #------------ python pyenv setup ------------
+# (only if pyenv is installed, so a new Mac doesn't print an error)
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - zsh)"
+if command -v pyenv >/dev/null; then eval "$(pyenv init - zsh)"; fi
 
 
 # ------------ Eza (better ls) -------------
@@ -51,9 +54,9 @@ alias ls="eza --icons=always"
 
 # ------------ Google Cloud CLI ------------
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/red/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/red/google-cloud-sdk/path.zsh.inc'; fi
+if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/google-cloud-sdk/path.zsh.inc"; fi
 # The next line enables shell command completion for gcloud.
-if [ -f '/Users/red/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/red/google-cloud-sdk/completion.zsh.inc'; fi
+if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
 
 
 #  ------------ auto start zellij in ghostty terminal ------------
@@ -72,8 +75,9 @@ fi
 
 
 # Added by the Postman CLI installer
-export PATH='/Users/red/.local/bin':"$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 
 # Vite+ bin (https://viteplus.dev)
-. "/Users/red/.config/vite-plus/env"
+# (only if Vite+ is installed, so a new Mac doesn't print an error)
+if [ -f "$HOME/.config/vite-plus/env" ]; then . "$HOME/.config/vite-plus/env"; fi

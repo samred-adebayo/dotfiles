@@ -82,6 +82,8 @@ Inside the explorer: `Enter` open, `-` up a folder, `%` new file,
 | `<Space>fd` | Every error / warning from open files → quickfix list     | `config/search.lua` |
 
 Find and grep skip `.git/`, `node_modules/` and anything in `.gitignore`.
+`<Space>ff` doesn't run when Neovim is in your home folder (too many files):
+open Neovim in a project, or `:cd` into one.
 
 ### Quickfix and location lists (Space q)
 
