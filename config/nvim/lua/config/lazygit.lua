@@ -14,9 +14,9 @@ local function open_lazygit()
   -- An empty scratch buffer for the terminal to run in
   local buf = vim.api.nvim_create_buf(false, true)
 
-  -- A window 90% of the screen, in the middle, with a rounded border
-  local width = math.floor(vim.o.columns * 0.9)
-  local height = math.floor(vim.o.lines * 0.9)
+  -- A window 95% of the screen, in the middle, with a rounded border
+  local width = math.floor(vim.o.columns * 0.95)
+  local height = math.floor(vim.o.lines * 0.95)
   local win = vim.api.nvim_open_win(buf, true, {
     relative = "editor",
     width = width,
