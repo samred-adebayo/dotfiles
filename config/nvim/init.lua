@@ -8,6 +8,8 @@ require('config.keymaps')
 -- Plugins, one file each in lua/plugins/: catppuccin (colours),
 -- mini.statusline (bottom bar) and gitsigns (git changes, Space g...)
 require('plugins')
+-- Space g g: lazygit in a floating window
+require('config.lazygit')
 -- File explorer (netrw) settings and its Space e toggle
 require('config.explorer')
 -- Find files, grep the project, list diagnostics (Space f...)

@@ -97,6 +97,7 @@ Inside the list window:
 
 | Key         | What it does                                           | File                  |
 |-------------|--------------------------------------------------------|-----------------------|
+| `<Space>gg` | Open lazygit in a floating window (`q` closes it). Works in any file | `config/lazygit.lua` |
 | `]c` / `[c` | Next / previous changed block                          | `plugins/gitsigns.lua` |
 | `<Space>gp` | Preview what changed in this block (popup)             | `plugins/gitsigns.lua` |
 | `<Space>gr` | Undo this block's changes (back to the last commit)    | `plugins/gitsigns.lua` |
