@@ -1,0 +1,4 @@
+# Stow skips files called .gitignore by default. This file replaces that list,
+# so .gitignore (your global git ignore list) gets linked into ~ too.
+\.stow-local-ignore
+\.DS_Store

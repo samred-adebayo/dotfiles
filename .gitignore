@@ -1,9 +1,14 @@
+# Mac Finder files
 .DS_Store
-.vscode
-.idea
+# Never commit login tokens or secrets
 .env
-.envrc
-Thumbs.db
-/node_modules
-/dist
-/tmp
+.env.*
+*.pem
+*.key
+config/gh/
+config/github-copilot/
+# App data that sits next to Zed's settings (not settings)
+config/zed/conversations/
+config/zed/embeddings/
+config/zed/prompts/
+config/zed/settings_backup.json

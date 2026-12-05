@@ -1,0 +1,23 @@
+# global gitignore config
+*.zip
+.DS_Store
+
+.idea
+
+# .claude
+# .gemini
+# .agents
+
+.env
+.env.local
+.env.development
+.env.prod
+.env.production
+.envrc
+
+Thumbs.db
+/node_modules
+/dist
+/tmp
+
+# **/.claude/settings.local.json

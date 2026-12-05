@@ -1,0 +1,337 @@
+{
+  "window_title_format": "${projectName}${separator}${fileName}",
+  "title_bar": {
+    "show": "never"
+  },
+  "preview_tabs": {
+    "enabled": true
+  },
+  "inlay_hints": {
+    "show_other_hints": true,
+    "show_parameter_hints": true,
+    "show_type_hints": true,
+    "show_value_hints": true,
+    "show_background": true,
+    "enabled": false
+  },
+  "cli_default_open_behavior": "existing_window",
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "base_keymap": "VSCode",
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.classpath",
+    "**/.settings",
+    "**/.vscode",
+    "**/.idea",
+    // "**/node_modules",
+    "**/.serverless",
+    "**/build",
+    // "**/dist",
+    "**/coverage",
+    "**/.venv",
+    "**/__pycache__",
+    "**/.ropeproject",
+    "**/.pytest_cache",
+    "**/.ruff_cache",
+  ],
+  "edit_predictions": {
+    "disabled_globs": [
+      "**/.git",
+      "**/.svn",
+      "**/.hg",
+      "**/CVS",
+      "**/.DS_Store",
+      "**/Thumbs.db",
+      "**/.classpath",
+      "**/.settings",
+      "**/.vscode",
+      "**/.idea",
+      "**/node_modules",
+      "**/.serverless",
+      "**/build",
+      "**/dist",
+      "**/coverage",
+      "**/.venv",
+      "**/__pycache__",
+      "**/.ropeproject",
+      "**/.pytest_cache",
+      "**/.ruff_cache",
+    ],
+  },
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 700,
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry",
+    },
+  },
+
+  "show_edit_predictions": true,
+  "disable_ai": true,
+  "helix_mode": false,
+  "diagnostics": {
+    "include_warnings": true,
+    "lsp_pull_diagnostics": {
+      "enabled": true,
+    },
+    "inline": {
+      "enabled": true,
+    },
+  },
+  "git_panel": {
+    "tree_view": false,
+    "dock": "left",
+  },
+  "agent": {
+    "dock": "right",
+    "tool_permissions": {
+      "default": "allow",
+    },
+    "default_model": {
+      "provider": "copilot_chat",
+      "model": "gpt-5-mini",
+    },
+    "model_parameters": [],
+  },
+  "vim_mode": true,
+  "relative_line_numbers": "enabled",
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Catppuccin Mocha",
+  },
+  // Background the same colour as the Rex terminal (its Merino Dark theme),
+  // only for Catppuccin Mocha. Neovim gets it by drawing no background.
+  "theme_overrides": {
+    "Catppuccin Mocha": {
+      // where the code is
+      "editor.background": "#0d1117",
+      // the line-number column
+      "editor.gutter.background": "#0d1117",
+      // Zed's built-in terminal
+      "terminal.background": "#0d1117",
+      // side and bottom panels (project tree, outline, terminal panel...)
+      "panel.background": "#0d1117",
+      // the strip the tabs sit in
+      "tab_bar.background": "#0d1117",
+      // the open tab, and the other tabs
+      "tab.active_background": "#0d1117",
+      "tab.inactive_background": "#0d1117",
+      // the bar under the tabs with the file path (breadcrumbs)
+      "toolbar.background": "#0d1117",
+    },
+  },
+  // "max_tabs": 1,
+  "tab_bar": {
+    // "show": false,
+    "show": true,
+    "show_tab_bar_buttons": false,
+    "show_nav_history_buttons": false,
+  },
+  "toolbar": {
+    "selections_menu": true,
+    "quick_actions": false,
+    "breadcrumbs": true,
+  },
+  "ui_font_size": 15.0,
+  "agent_ui_font_size": 14.0,
+  "buffer_font_size": 15.0,
+  // "buffer_font_family": "CommitMono",
+  // "buffer_font_family": ".ZedMono",
+  "buffer_font_family": "OpenMono",
+  // "buffer_font_family": "GeistMono Nerd Font Mono",
+  "ui_font_family": "OpenMono",
+  // "ui_font_family": "GeistMono Nerd Font Mono",
+  // "ui_font_family": "CommitMono",
+  // "ui_font_family": "JetBrainsMono Nerd Font Mono",
+  "buffer_font_features": {
+    // both calt and liga disables ligatures: depends on what name the font uses
+    "calt": false,
+    "liga": false,
+  },
+  "file_finder": {
+    "modal_max_width": "medium",
+  },
+  "terminal": {
+    // "dock": "left",
+    "font_family": "OpenMono Nerd",
+    "dock": "bottom",
+    "font_size": 14,
+    // "font_family": "Zed Plex Mono"
+  },
+  "collaboration_panel": {
+    "dock": "right",
+    "button": false,
+  },
+  "outline_panel": {
+    "dock": "left",
+    "button": false,
+  },
+  "project_panel": {
+    "button": true,
+    "dock": "right",
+    "default_width": 250,
+  },
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme",
+  },
+  "tab_size": 2,
+  "file_types": {
+    "Dockerfile": ["Dockerfile*"],
+  },
+  "lsp": {
+    // "vtsls": {
+    //   "settings": {
+    //     "typescript": {
+    //       "updateImportsOnFileMove": {
+    //         "enabled": "always",
+    //       },
+    //     },
+    //     "javascript": {
+    //       "updateImportsOnFileMove": {
+    //         "enabled": "always",
+    //       },
+    //     },
+    //   },
+    //   "enable_lsp_tasks": true,
+    // },
+
+    "gopls": {
+      "binary": {
+        "path": "/Users/red/go/bin/gopls",
+      },
+      // "initialization_options": {
+      //   "hints": {
+      //     "assignVariableTypes": true,
+      //     "compositeLiteralFields": true,
+      //     "compositeLiteralTypes": true,
+      //     "constantValues": true,
+      //     "functionTypeParameters": true,
+      //     "parameterNames": true,
+      //     "rangeVariableTypes": true,
+      //   },
+      // },
+    },
+
+    "vscode-css-language-server": {
+      "binary": {
+        "path": "/opt/homebrew/bin/vscode-css-language-server",
+        "arguments": ["--stdio"],
+      },
+      "settings": {
+        "css": {
+          "lint": {
+            "unknownAtRules": "ignore",
+          },
+        },
+      },
+    },
+
+    "typescript-ls": {
+      "binary": {
+        "path": "/opt/homebrew/bin/tsc",
+        "arguments": ["--lsp", "--stdio"],
+      },
+    },
+
+    "lua-language-server": {
+      "binary": {
+        "path": "/opt/homebrew/bin/lua-language-server"
+      }
+    },
+
+    // Servers below come from brew (shared with Neovim).
+    // oxlint/oxfmt are left to the oxc extension: it runs the project's own
+    // `vp` in vite-plus projects, which a binary.path here would override.
+    "vscode-html-language-server": {
+      "binary": {
+        "path": "/opt/homebrew/bin/vscode-html-language-server",
+        "arguments": ["--stdio"],
+      },
+    },
+
+    "json-language-server": {
+      "binary": {
+        "path": "/opt/homebrew/bin/vscode-json-language-server",
+        "arguments": ["--stdio"],
+      },
+    },
+
+    "yaml-language-server": {
+      "binary": {
+        "path": "/opt/homebrew/bin/yaml-language-server",
+        "arguments": ["--stdio"],
+      },
+    },
+
+    "tailwindcss-language-server": {
+      "binary": {
+        "path": "/opt/homebrew/bin/tailwindcss-language-server",
+        "arguments": ["--stdio"],
+      },
+    },
+
+    "bash-language-server": {
+      "binary": {
+        "path": "/opt/homebrew/bin/bash-language-server",
+        "arguments": ["start"],
+      },
+    },
+
+    "dockerfile-language-server": {
+      "binary": {
+        "path": "/opt/homebrew/bin/docker-langserver",
+        "arguments": ["--stdio"],
+      },
+    },
+    //
+  },
+
+  "languages": {
+    "TypeScript": {
+      "language_servers": [
+        "typescript-ls",
+        "!vtsls",
+        "!typescript-language-server",
+        "...",
+      ],
+    },
+    "TSX": {
+      "language_servers": [
+        "typescript-ls",
+        "!vtsls",
+        "!typescript-language-server",
+        "...",
+      ],
+    },
+    "JavaScript": {
+      "language_servers": [
+        "typescript-ls",
+        "!vtsls",
+        "!typescript-language-server",
+        "...",
+      ],
+    },
+    // "Vue.js": {
+    //   "language_servers": [
+    //     "vtsls",
+    //     "vue-language-server",
+    //     "tailwindcss-language-server"
+    //   ]
+    // }
+    // "Angular": {
+    //   "language_servers": ["vtsls"]
+    // },
+  },
+}
