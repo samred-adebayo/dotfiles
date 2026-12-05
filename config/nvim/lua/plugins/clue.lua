@@ -58,3 +58,19 @@ clue.setup({
     delay = 500,
   },
 })
+
+-- mini.clue only adds the popup to normal files and help pages. The file
+-- explorer (netrw) and the quickfix list are "unlisted" buffers, so it skips
+-- them; turn it on there too, so Ctrl-w / Space hints work in them as well.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("clue-extra-buffers", { clear = true }),
+  pattern = { "netrw", "qf" },
+  callback = function(args)
+    -- Wait until the buffer has finished setting up its own keys
+    vim.schedule(function()
+      if vim.api.nvim_buf_is_valid(args.buf) then
+        clue.enable_buf_triggers(args.buf)
+      end
+    end)
+  end,
+})

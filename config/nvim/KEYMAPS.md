@@ -47,6 +47,8 @@ These replace visual `J` (join lines; use `:join`) and visual `K` (look up docs)
 | `<Space>td`  | Close tab                  | `config/keymaps.lua` |
 | `<Space>bn`  | Next buffer (open file)    | `config/keymaps.lua` |
 | `<Space>bp`  | Previous buffer            | `config/keymaps.lua` |
+| `<Space>bd`  | Close this buffer (asks to save if changed; closes its split too) | `config/keymaps.lua` |
+| `<Space>fb`  | List open buffers and pick one (see Find)  | `config/search.lua` |
 
 ### File explorer (netrw)
 

@@ -8,20 +8,26 @@ vim.g.maplocalleader = " "
 vim.keymap.set("i", "jk", "<Esc>", { desc = "Leave insert mode" })
 
 -- tab creation
+-- (desc is the text the Space popup shows next to each key.
+--  <cmd>...<CR> runs the command without flashing the command line.)
 -- Space t c: open a new tab
-vim.keymap.set("n", "<Leader>tc", ":tabnew<CR>")
+vim.keymap.set("n", "<Leader>tc", "<cmd>tabnew<CR>", { desc = "New tab" })
 -- Space t n: go to the next tab
-vim.keymap.set("n", "<Leader>tn", ":tabnext<CR>")
+vim.keymap.set("n", "<Leader>tn", "<cmd>tabnext<CR>", { desc = "Next tab" })
 -- Space t p: go to the previous tab
-vim.keymap.set("n", "<Leader>tp", ":tabprev<CR>")
+vim.keymap.set("n", "<Leader>tp", "<cmd>tabprev<CR>", { desc = "Previous tab" })
 -- Space t d: close the current tab
-vim.keymap.set("n", "<Leader>td", ":tabclose<CR>")
+vim.keymap.set("n", "<Leader>td", "<cmd>tabclose<CR>", { desc = "Close tab" })
 
 -- buffer
 -- Space b n: switch to the next open buffer (file)
-vim.keymap.set("n", "<Leader>bn", ":bn<CR>")
+vim.keymap.set("n", "<Leader>bn", "<cmd>bnext<CR>", { desc = "Next buffer" })
 -- Space b p: switch to the previous open buffer (file)
-vim.keymap.set("n", "<Leader>bp", ":bp<CR>")
+vim.keymap.set("n", "<Leader>bp", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
+-- Space b d: close this buffer (file). Asks to save first if it has changes.
+-- If the file is open in a split, that split closes too.
+-- (To see all open buffers and pick one: Space f b.)
+vim.keymap.set("n", "<Leader>bd", "<cmd>bdelete<CR>", { desc = "Close buffer" })
 
 -- page up / page down
 -- Ctrl-u: scroll up half a page, then centre the cursor line on screen
