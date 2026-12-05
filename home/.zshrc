@@ -20,6 +20,12 @@ export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 eval "$(starship init zsh)"
 
 
+# ------------ lazygit ------------
+# On a Mac lazygit looks in ~/Library/Application Support/lazygit. Use
+# ~/.config/lazygit like the other apps (the file lives in ~/dotfiles).
+export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
+
+
 # ------------ history setup ------------
 HISTFILE=$HOME/.zhistory
 SAVEHIST=1000

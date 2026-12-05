@@ -1,4 +1,11 @@
+# lazygit settings (this file lives in ~/dotfiles/config/lazygit/).
+# lazygit reads it because .zshrc sets LG_CONFIG_FILE.
 git:
-  paging:
-    colorArg: always
-    pager: delta --dark --paging=never --syntax-theme base16-256 --diff-so-fancy (or -s for split)
+  # How diffs are drawn. Press | in lazygit to switch between them.
+  diffRenderers:
+    # delta, in the diff-so-fancy style (one column)
+    - colorArg: always
+      command: delta --dark --paging=never --syntax-theme base16-256 --diff-so-fancy
+    # delta, old and new side by side
+    - colorArg: always
+      command: delta --dark --paging=never --syntax-theme base16-256 --side-by-side
