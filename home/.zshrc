@@ -81,3 +81,20 @@ export PATH="$HOME/.local/bin:$PATH"
 # Vite+ bin (https://viteplus.dev)
 # (only if Vite+ is installed, so a new Mac doesn't print an error)
 if [ -f "$HOME/.config/vite-plus/env" ]; then . "$HOME/.config/vite-plus/env"; fi
+
+
+# ghostrider: grd on PATH only inside ghostrider projects (a folder with .grd/mode.yaml, or below
+# one; not just .grd/, because ~/.grd holds the activity log). Does nothing if the ghostrider
+# checkout isn't on this Mac.
+_grd_path() {
+  local bin=$HOME/projects/oss-personal/ghostrider/bin d=$PWD
+  path=(${path:#$bin})
+  [[ -x $bin/grd ]] || return
+  while [[ $d != / ]]; do
+    [[ -f $d/.grd/mode.yaml ]] && { path=($bin $path); return; }
+    d=${d:h}
+  done
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook chpwd _grd_path
+_grd_path
