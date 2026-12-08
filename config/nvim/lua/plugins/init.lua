@@ -27,3 +27,5 @@ load("plugins.statusline")
 load("plugins.gitsigns")
 -- Popup listing the keys that can follow Space, g, [, ], Ctrl-w...
 load("plugins.clue")
+-- File explorer on Space e (floating, edit files like text)
+load("plugins.files")

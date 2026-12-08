@@ -54,7 +54,7 @@ vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv", { silent = true, desc = "Move lines
 vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv", { silent = true, desc = "Move lines up" })
 
 -- Other keymaps live next to their settings:
---   Space e (file explorer)                      -> lua/config/explorer.lua
+--   Space e / E (file explorer)                  -> lua/plugins/files.lua
 --   Space f f/g/w/b/s/S/d (find, grep, buffers, symbols, diagnostics)
 --                                                -> lua/config/search.lua
 --   Space q q/l/o/n/f/F (quickfix and location lists) -> lua/config/quickfix.lua

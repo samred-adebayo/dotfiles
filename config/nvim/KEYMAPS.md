@@ -60,14 +60,38 @@ These replace visual `J` (join lines; use `:join`) and visual `K` (look up docs)
 | `<Space>bd`  | Close this buffer (asks to save if changed; closes its split too) | `config/keymaps.lua` |
 | `<Space>fb`  | List open buffers and pick one (see Find)  | `config/search.lua` |
 
-### File explorer (netrw)
+### File explorer (mini.files)
 
-| Key         | What it does                         | File                 |
-|-------------|--------------------------------------|----------------------|
-| `<Space>e`  | Open / close the explorer on the left | `config/explorer.lua` |
+| Key         | What it does                                              | File               |
+|-------------|-----------------------------------------------------------|--------------------|
+| `<Space>e`  | Open / close the explorer at the file you're in           | `plugins/files.lua` |
+| `<Space>E`  | Open / close the explorer at the project folder           | `plugins/files.lua` |
 
-Inside the explorer: `Enter` open, `-` up a folder, `%` new file,
-`d` new folder, `D` delete, `R` rename, `gh` show/hide dotfiles.
+It opens in a floating window, folders as columns, with a preview on the right.
+
+| Key inside   | What it does                                            |
+|--------------|---------------------------------------------------------|
+| `j` / `k`    | Down / up                                               |
+| `l`          | Open the folder or file (explorer stays open)           |
+| `Enter`      | Open the file and close the explorer                    |
+| `h`          | Back up a folder                                        |
+| `q`          | Close                                                   |
+| `@`          | Jump to Neovim's current folder                         |
+| `g?`         | Show every key                                          |
+
+Changing files: edit the list like text, then press `=` to apply (it shows
+what will change and asks first).
+
+| To...        | Do this                                                 |
+|--------------|---------------------------------------------------------|
+| Rename       | Change the name                                         |
+| Delete       | Delete the line (`dd`). Goes to `~/.local/share/nvim/mini.files/trash` |
+| New file     | Type a new line, e.g. `notes.md`                        |
+| New folder   | Type a new line ending in `/`, e.g. `drafts/`           |
+| Move         | `dd` the line, go to another folder, `p`                |
+| Copy         | `yy` the line, go to another folder, `p`                |
+
+The old explorer (netrw) is still there as a side panel: `:Lexplore`.
 
 ### Find (Space f)
 

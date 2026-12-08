@@ -6,12 +6,13 @@ require('config.lsp')
 -- Custom key mappings
 require('config.keymaps')
 -- Plugins, one file each in lua/plugins/: catppuccin (colours),
--- mini.statusline (bottom bar), gitsigns (git changes, Space g...) and
--- mini.clue (key hints popup). If one fails to load, the rest still do.
+-- mini.statusline (bottom bar), gitsigns (git changes, Space g...),
+-- mini.clue (key hints popup) and mini.files (file explorer, Space e).
+-- If one fails to load, the rest still do.
 require('plugins')
 -- Space g g: lazygit in a floating window
 require('config.lazygit')
--- File explorer (netrw) settings and its Space e toggle
+-- Settings for netrw, the built-in explorer (backup to mini.files: :Lexplore)
 require('config.explorer')
 -- Find files, grep the project, list diagnostics (Space f...)
 require('config.search')

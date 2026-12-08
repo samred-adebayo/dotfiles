@@ -1,5 +1,7 @@
 -- lua/config/explorer.lua
--- File explorer: netrw, the one built into Neovim. Toggle it with Space e.
+-- netrw, the file explorer built into Neovim. The main explorer is now
+-- mini.files on Space e (lua/plugins/files.lua), which also opens folders
+-- (nvim .). netrw is kept as a backup: open it as a side panel with :Lexplore
 -- Inside it: Enter opens a file/folder, - goes up a folder, % new file,
 -- d new folder, R rename, D delete. Press F1 for the full list.
 
@@ -15,6 +17,3 @@ vim.g.netrw_browse_split = 0
 -- Keep the explorer out of the "alternate file", so Ctrl-^ jumps back to the
 -- previous real file instead of to the explorer
 vim.g.netrw_altfile = 1
-
--- Space e: toggle the explorer as a side panel on the left
-vim.keymap.set("n", "<Leader>e", ":Lexplore<CR>", { silent = true, desc = "Toggle file explorer" })
