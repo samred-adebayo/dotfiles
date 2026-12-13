@@ -24,6 +24,64 @@
       "j k": ["workspace::SendKeystrokes", "escape"],
     },
   },
+  // Space keys: the same as Neovim (see ~/.config/nvim/KEYMAPS.md).
+  // Only in normal mode, so Space still types a space in insert mode.
+  {
+    "context": "Editor && vim_mode == normal && !VimWaiting && !menu",
+    "bindings": {
+      // save
+      "space w": "workspace::Save",
+      "space shift-w": "workspace::SaveAll",
+      // file explorer (the project panel; it highlights the file you're in)
+      "space e": "project_panel::ToggleFocus",
+      // find (Space f)
+      "space f f": "file_finder::Toggle",
+      "space f g": "workspace::NewSearch",
+      "space f w": "pane::DeploySearch", // starts with the word under the cursor
+      "space f b": "tab_switcher::Toggle",
+      "space f s": "outline::Toggle",
+      "space f shift-s": "project_symbols::Toggle",
+      "space f d": "diagnostics::Deploy",
+      // git (Space g)
+      "space g g": [
+        "task::Spawn",
+        { "task_name": "Tasks > Open lazygit", "reveal_target": "center" },
+      ],
+      "space g b": "editor::BlameHover",
+      "space g p": "editor::ToggleSelectedDiffHunks",
+      "space g r": "git::Restore",
+      "space g s": "git::ToggleStaged",
+      // buffers (Space b)
+      "space b n": "pane::ActivateNextItem",
+      "space b p": "pane::ActivatePreviousItem",
+      "space b d": "pane::CloseActiveItem",
+    },
+  },
+  // Ctrl-d / Ctrl-u: half a page down / up, then centre the cursor line
+  // (zz), same as Neovim
+  {
+    "context": "Editor && vim_mode == normal && !menu",
+    "bindings": {
+      "ctrl-d": ["workspace::SendKeystrokes", "ctrl-d z z"],
+      "ctrl-u": ["workspace::SendKeystrokes", "ctrl-u z z"],
+    },
+  },
+  // J / K in visual mode: move the selected lines down / up, same as Neovim
+  // (replaces visual J "join lines" and K "look up docs")
+  {
+    "context": "Editor && vim_mode == visual && !menu",
+    "bindings": {
+      "shift-j": "editor::MoveLineDown",
+      "shift-k": "editor::MoveLineUp",
+    },
+  },
+  // Space e again from inside the project panel: back to the file
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "space e": "project_panel::ToggleFocus",
+    },
+  },
   // Completion / code action menus: same keys as Neovim's built-in completion
   // (ctrl-n next, ctrl-p previous, ctrl-y accept, ctrl-e close)
   {

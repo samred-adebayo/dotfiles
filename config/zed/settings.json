@@ -140,7 +140,7 @@
   "toolbar": {
     "selections_menu": true,
     "quick_actions": false,
-    "breadcrumbs": true,
+    "breadcrumbs": false,
   },
   "ui_font_size": 15.0,
   "agent_ui_font_size": 14.0,

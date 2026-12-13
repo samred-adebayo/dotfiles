@@ -10,6 +10,11 @@ Forgot a key? Press the start of it and wait half a second: a popup
 Tip: `:map <Space>f` lists every mapping starting with Space f, and
 `:verbose map gh` shows where a key was set.
 
+**Zed has the same Space keys** (`zed/keymap.json`): `Space w` / `W`, `e`,
+`f f/g/w/b/s/S/d`, `g g/b/p/r/s` and `b n/p/d`. Not in Zed: `Space E`, `x`,
+the `Space t` and `Space q` groups. Zed also has `Ctrl-d` / `Ctrl-u` centred
+and visual `J` / `K`. If you add a key here, add it there too.
+
 ---
 
 ## My keys
